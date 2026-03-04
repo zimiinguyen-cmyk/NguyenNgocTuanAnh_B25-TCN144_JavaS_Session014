@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Giỏ hàng Tết</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        #product-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .product {
+            border: 1px solid #ccc;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        #cart {
+            border-top: 2px solid black;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Sản phẩm Tết</h2>
+    <div id="product-container"></div>
+
+    <div id="cart">
+        <h2>Giỏ hàng</h2>
+        <ul id="cart-list">
+            <li id="empty">Giỏ hàng đang trống</li>
+        </ul>
+
+        <h3>Tổng tiền: <span id="total-price">0</span> VND</h3>
+    </div>
+
+    <script>
+
+        const products = [
+            { id: 1, name: "Bánh Chưng", price: 150000, img: "" },
+            { id: 2, name: "Giò Lụa", price: 180000, img: "" },
+            { id: 3, name: "Cành Đào", price: 500000, img: "" },
+            { id: 4, name: "Mứt Tết", price: 120000, img: "" },
+            { id: 5, name: "Lì Xì (Tệp)", price: 20000, img: "" },
+            { id: 6, name: "Dưa Hấu", price: 60000, img: "" }
+        ];
+
+        const productContainer = document.getElementById("product-container");
+        const cartList = document.getElementById("cart-list");
+        const totalPriceEl = document.getElementById("total-price");
+
+        let total = 0;
+
+
+
+        products.forEach(function (product) {
+
+            const div = document.createElement("div");
+            div.className = "product";
+
+            div.innerHTML = `
+        <h3>${product.name}</h3>
+        <p>Giá: ${product.price} VND</p>
+        <button class="buy-btn" data-id="${product.id}">
+            Mua ngay
+        </button>
+    `;
+
+            productContainer.appendChild(div);
+        });
+
+
+
+        productContainer.addEventListener("click", function (e) {
+
+            if (e.target.classList.contains("buy-btn")) {
+
+                const id = Number(e.target.dataset.id);
+
+                const product = products.find(p => p.id === id);
+
+                const empty = document.getElementById("empty");
+                if (empty) {
+                    empty.remove();
+                }
+
+                const li = document.createElement("li");
+                li.innerText = product.name + " - " + product.price + " VND";
+
+                cartList.appendChild(li);
+
+                total += product.price;
+                totalPriceEl.innerText = total;
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Danh Sách Sản Phẩm Chợ Tết</title>
+
+<style>
+.product{
+    border:1px solid #ccc;
+    padding:10px;
+    margin:10px 0;
+    border-radius:8px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Danh Sách Sản Phẩm Chợ Tết</h1>
+
+<ul id="product-list"></ul>
+
+<form id="product-form">
+    <input type="text" id="product-name" placeholder="Tên sản phẩm">
+    <input type="number" id="product-price" placeholder="Giá (VND)">
+    <button type="submit">Thêm Sản Phẩm</button>
+</form>
+
+<script>
+
+const products = [
+    { id: 1, name: "Bánh Chưng", price: 150000 },
+    { id: 2, name: "Giò Lụa", price: 180000 },
+    { id: 3, name: "Cành Đào", price: 500000 },
+    { id: 4, name: "Mứt Tết", price: 120000 },
+    { id: 5, name: "Bao Lì Xì", price: 25000 },
+    { id: 6, name: "Dưa Hấu Tết", price: 80000 }
+];
+
+const productList = document.getElementById("product-list");
+const form = document.getElementById("product-form");
+const nameInput = document.getElementById("product-name");
+const priceInput = document.getElementById("product-price");
+
+function renderProduct(product){
+
+    let li = document.createElement("li");
+
+    let div = document.createElement("div");
+    div.className = "product";
+
+    let name = document.createElement("h3");
+    name.textContent = product.name;
+
+    let price = document.createElement("p");
+    price.textContent = "Giá: " + product.price + " VND";
+
+    div.appendChild(name);
+    div.appendChild(price);
+
+    li.appendChild(div);
+
+    productList.appendChild(li);
+}
+
+products.forEach(renderProduct);
+
+form.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let newProduct = {
+        id: products.length + 1,
+        name: nameInput.value,
+        price: Number(priceInput.value)
+    };
+
+    products.push(newProduct);
+
+    renderProduct(newProduct);
+
+    form.reset();
+});
+
+</script>
+
+</body>
+</html>
